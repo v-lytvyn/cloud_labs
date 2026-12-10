@@ -42,7 +42,6 @@ def process_messages():
                     idem_key = body.get("idempotency_key") or message_id
                     dedup_key = f"worker:processed:{idem_key}"
 
-                    # Дедуплікація на рівні обробника (захист від at-least-once доставки SQS)
                     if redis_client is not None:
                         already_done = not redis_client.set(dedup_key, "1", nx=True, ex=86400)
                         if already_done:

@@ -16,7 +16,7 @@ REDIS_URL = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
 CACHE_TTL = int(os.environ.get("CACHE_TTL", 45))
 CACHE_ENABLED = os.environ.get("CACHE_ENABLED", "true").lower() == "true"
 CACHE_KEY = "appointments:all"
-IDEMPOTENCY_TTL = 86400  # 24 години
+IDEMPOTENCY_TTL = 86400
 
 SQS_QUEUE_URL = os.environ.get("SQS_QUEUE_URL", "")
 AWS_REGION = os.environ.get("AWS_REGION", "eu-north-1")

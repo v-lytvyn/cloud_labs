@@ -1,23 +1,13 @@
-/__pycache__
+**/__pycache__/
+*.py[cod]
+/venv
+.env
 
 /config
 
-/my_project/auth/controller/__pycache__
-
-/my_project/auth/dao/__pycache__
-
-/my_project/auth/domain/__pycache__
-
-/my_project/auth/route/__pycache__
-
-/my_project/auth/service/__pycache__
-
-/venv
-
-.env
-
 terraform/.terraform/
+terraform/.build/
 terraform/*.tfstate
-terraform/*.tfstate.backup
+terraform/*.tfstate.*
 terraform/*.tfvars
 terraform/.terraform.lock.hcl

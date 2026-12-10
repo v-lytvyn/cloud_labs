@@ -117,7 +117,7 @@ resource "aws_ecs_service" "worker" {
   desired_count   = 1
   launch_type     = "FARGATE"
 
-network_configuration {
+  network_configuration {
     subnets          = [aws_subnet.public_1.id, aws_subnet.public_2.id]
     security_groups  = [aws_security_group.app_sg.id]
     assign_public_ip = true
@@ -159,4 +159,20 @@ resource "aws_appautoscaling_policy" "worker_queue_scaling" {
       }
     }
   }
+}
+
+resource "aws_sqs_queue" "iot_telemetry_dlq" {
+  name                      = "iot-telemetry-dlq"
+  message_retention_seconds = 1209600
+}
+
+resource "aws_sqs_queue" "iot_telemetry_queue" {
+  name                       = "iot-telemetry-queue"
+  visibility_timeout_seconds = 60
+  receive_wait_time_seconds  = 20
+
+  redrive_policy = jsonencode({
+    deadLetterTargetArn = aws_sqs_queue.iot_telemetry_dlq.arn
+    maxReceiveCount     = 3
+  })
 }
